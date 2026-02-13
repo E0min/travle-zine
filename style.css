@@ -1,0 +1,2120 @@
+/* ============================================
+   TRAVELZINE — Mean Girls
+   1920px 기준 vw 비례 스케일링
+   변환: 1px = (1/19.2)vw = 0.05208vw
+
+   min(Apx, Bvw) 패턴 설명:
+   → 뷰포트가 커지면 vw값이 커지지만, Apx에서 멈춤
+   → 뷰포트가 작아지면 vw값이 작아져 비례 축소
+   → 결과: 1920px에서는 Apx, 그 이하에서는 자동 축소
+   ============================================ */
+
+:root {
+  /* ── 색상 토큰 ── */
+  --c-bg: #000;
+  /* 전체 배경: 순수 검정 */
+  --c-bg-dark: #191919;
+  /* 어두운 배경: 약간 밝은 검정 (about 섹션 등) */
+  --c-bg-card: #262626;
+  /* 카드/라벨 배경: 더 밝은 검정 */
+  --c-white: #fff;
+  /* 흰색 배경 (갤러리 섹션) */
+  --c-muted: rgba(154, 166, 170, 0.71);
+  /* 회색 텍스트: 71% 불투명 (사이드 텍스트, About) */
+  --c-muted-low: rgba(154, 166, 170, 0.54);
+  /* 연한 회색: 54% 불투명 (약한 텍스트) */
+  --c-light: rgba(171, 189, 195, 0.71);
+  /* 밝은 회청색: 71% 불투명 (Zine, Stories) */
+  --c-accent: rgba(222, 224, 81, 0.66);
+  /* 강조색: 노랑-초록 66% 불투명 (내비, 라벨) */
+  --c-nav: rgba(134, 145, 170, 0.38);
+  /* 내비게이션: 38% 불투명 파랑-회색 */
+  --c-body: #889696;
+  /* 본문 텍스트: 청록 회색 */
+  --c-border: #889696;
+  /* 테두리: 본문과 동일 */
+  --c-title: rgba(51, 70, 113, 0.64);
+  /* 메인 타이틀: 64% 불투명 남색 */
+
+  /* ── 폰트 패밀리 ── */
+  --f-display: 'Oswald', sans-serif;
+  /* 제목/디스플레이: Oswald (가늘고 좁은 산세리프) */
+  --f-title: 'Archivo Black', sans-serif;
+  /* 히어로 타이틀: Archivo Black (굵은 블록체) */
+  --f-kr: 'Noto Sans KR', sans-serif;
+  /* 한글 본문: Noto Sans KR */
+  --f-sticker: 'Pretendard', sans-serif;
+  /* 스티커 텍스트: Pretendard */
+
+  /* ── 간격 토큰 ── */
+  --pad: min(40px, 2.083vw);
+  /* 기본 패딩: 1920px에서 40px, 그 이하 비례 축소 */
+  --gap: min(16px, 0.833vw);
+  /* 기본 갭: 1920px에서 16px, 그 이하 비례 축소 */
+}
+
+/* ============================================
+   RESET — 브라우저 기본 스타일 초기화
+   ============================================ */
+
+*,
+*::before,
+*::after {
+  margin: 0;
+  /* 모든 요소의 기본 마진 제거 */
+  padding: 0;
+  /* 모든 요소의 기본 패딩 제거 */
+  box-sizing: border-box;
+  /* padding/border를 width에 포함 (레이아웃 계산 편의) */
+}
+
+html {
+  scroll-behavior: smooth;
+  /* 앵커 링크 클릭 시 부드러운 스크롤 애니메이션 */
+  -webkit-font-smoothing: antialiased;
+  /* macOS/iOS에서 폰트 렌더링을 부드럽게 (안티앨리어싱) */
+}
+
+body {
+  background: var(--c-bg);
+  /* 페이지 전체 배경: 검정 */
+  color: var(--c-body);
+  /* 기본 텍스트 색상: 청록 회색 */
+  font-family: var(--f-display);
+  /* 기본 폰트: Oswald */
+  overflow-x: hidden;
+  /* 가로 스크롤바 숨김 (회전된 요소가 넘칠 때 방지) */
+  max-width: 1920px;
+  /* 최대 너비 제한: 1920px 이상에서는 더 넓어지지 않음 */
+  margin: 0 auto;
+  /* 좌우 auto 마진으로 가운데 정렬 */
+}
+
+img {
+  display: block;
+  /* img의 기본 inline 레이아웃 제거 (하단 여백 방지) */
+  max-width: 100%;
+  /* 이미지가 부모 너비를 초과하지 않도록 제한 */
+  height: auto;
+  /* 비율 유지하며 높이 자동 조절 */
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* 링크 색상을 부모에서 상속, 밑줄 제거 */
+section {
+  width: 100%;
+}
+
+/* 모든 섹션을 전체 너비로 설정 */
+
+/* ============================================
+   §1 — HERO (1920 × 1111)
+   히어로 섹션: 전체 화면 비율의 메인 배너
+   ============================================ */
+
+.hero {
+  position: relative;
+  /* 자식 요소의 absolute 위치 기준점 설정 */
+  width: 100%;
+  /* 전체 너비 사용 */
+  aspect-ratio: 1920 / 1111;
+  /* 가로세로 비율 고정: 1920:1111 (피그마 원본 비율) */
+  background: var(--c-bg);
+  /* 배경: 검정 */
+  overflow: hidden;
+  /* 넘치는 이미지/텍스트 잘라냄 */
+}
+
+/* 히어로 이미지 컨테이너: 두 이미지를 좌우로 배치 */
+.hero__images {
+  position: absolute;
+  /* 부모(.hero) 기준 절대 배치 */
+  inset: 0;
+  /* top/right/bottom/left 모두 0 → 부모 전체 영역 차지 */
+  display: flex;
+  /* 자식(좌/우 이미지)을 가로 방향으로 나란히 배치 */
+  gap: var(--pad);
+  /* 좌/우 이미지 사이 간격: 40px */
+  padding: min(176px, 9.167vw) min(20px, 1.042vw) 0;
+  /* ↑ padding: 상단 176px (이미지 시작점) 좌우 20px 하단 0 */
+}
+
+/* 왼쪽 히어로 이미지 */
+.hero__img-left {
+  position: relative;
+  /* 내부 요소의 위치 기준점 */
+  flex: 0 0 47%;
+  /* flex: grow shrink basis → 늘어나지 않고, 줄어들지 않고, 47% 고정 너비 */
+}
+
+/* 좌/우 히어로 이미지 공통 스타일 */
+.hero__img-left img,
+.hero__img-right img {
+  width: 100%;
+  /* 부모 너비에 맞춤 */
+  height: 60.5%;
+  /* 부모 높이의 60.5%만 표시 (피그마 비율) */
+  object-fit: cover;
+  /* 비율 유지하며 영역을 꽉 채움 (넘치는 부분 잘림) */
+}
+
+/* 오른쪽 히어로 이미지 */
+.hero__img-right {
+  flex: 1;
+  /* 남은 공간 모두 차지 (53% - gap만큼) */
+}
+
+/* 히어로 로고: 상단 중앙 "Mean girls" 텍스트 */
+.hero__logo {
+  position: absolute;
+  /* 히어로 내 절대 위치 */
+  left: 50%;
+  /* 왼쪽에서 50% */
+  transform: translateX(-50%);
+  /* 자신의 너비 절반만큼 왼쪽으로 → 완벽한 가운데 정렬 */
+  top: min(43px, 2.24vw);
+  /* 상단에서 43px 아래 */
+  font-family: var(--f-display);
+  /* Oswald 폰트 */
+  font-weight: 600;
+  /* SemiBold 굵기 */
+  font-size: min(48px, 2.5vw);
+  /* 글자 크기: 48px, 반응형 축소 */
+  color: #334671;
+  /* 어두운 남색 */
+  text-decoration: underline;
+  /* 밑줄 장식 */
+  z-index: 3;
+  /* 쌓임 순서: 이미지 위에 표시 */
+  line-height: 1;
+  /* 줄 높이: 글자 크기와 동일 (여백 최소화) */
+  pointer-events: none;
+  /* 마우스 이벤트 무시 (클릭 통과) */
+}
+
+/* 히어로 메인 타이틀: "Mean girls" 큰 텍스트 */
+.hero__title {
+  position: absolute;
+  /* 절대 위치 */
+  left: min(33px, 1.719vw);
+  /* 왼쪽 여백 33px */
+  top: 30.8%;
+  /* 상단에서 30.8% 위치 (피그마 기준) */
+  font-family: var(--f-title);
+  /* Archivo Black 폰트 */
+  font-size: min(128px, 6.667vw);
+  /* 매우 큰 글자: 128px */
+  font-weight: 400;
+  /* Regular 굵기 (Archivo Black은 기본이 굵음) */
+  font-style: normal;
+  /* 이탤릭 아님 */
+  color: var(--c-title);
+  /* 반투명 남색 */
+  z-index: 2;
+  /* 이미지 위에 표시 */
+  line-height: 1;
+  /* 줄 높이 최소화 */
+  pointer-events: none;
+  /* 클릭 통과 */
+}
+
+/* 사이드 텍스트: 오른쪽 이미지 위의 세로 텍스트 목록 */
+.hero__side-text {
+  position: absolute;
+  /* hero__images 기준 절대 위치 */
+  left: 76%;
+  /* 왼쪽에서 76% → 오른쪽 이미지 위 */
+  top: 16.1%;
+  /* 상단에서 16.1% */
+  display: flex;
+  /* 자식을 유연 배치 */
+  flex-direction: column;
+  /* 세로 방향으로 나열 */
+  z-index: 2;
+  /* 이미지 위에 표시 */
+}
+
+/* 사이드 텍스트 개별 항목 */
+.side-text__item {
+  font-family: var(--f-display);
+  font-weight: 600;
+  font-size: min(90px, 4vw);
+  line-height: 1.15;
+  color: var(--c-muted);
+}
+
+/* 사이드 텍스트 색상 변형 클래스들 (각 항목마다 다른 투명도) */
+.side-text__muted {
+  color: var(--c-nav);
+}
+
+/* 38% 불투명: 가장 연함 */
+.side-text__light {
+  color: var(--c-light);
+}
+
+/* 밝은 회청색 71% */
+.side-text__muted-low {
+  color: var(--c-muted-low);
+}
+
+/* 54% 불투명: 중간 */
+
+/* 내비게이션 바: 오른쪽 하단 가로 메뉴 */
+.hero__nav {
+  position: absolute;
+  /* 절대 위치 */
+  right: var(--pad);
+  /* 오른쪽 여백: 40px */
+  bottom: 21.2%;
+  /* 하단에서 21.2% 위 */
+  display: flex;
+  /* 가로 배치 */
+  gap: min(40px, 2.083vw);
+  /* 메뉴 항목 간격: 40px */
+  z-index: 3;
+  /* 최상위 표시 */
+}
+
+/* 내비게이션 링크 */
+.nav__link {
+  font-family: var(--f-display);
+  /* Oswald */
+  font-weight: 600;
+  /* SemiBold */
+  font-size: min(36px, 1.875vw);
+  /* 36px, 반응형 축소 */
+  color: var(--c-accent);
+  /* 노랑-초록 강조색 */
+  transition: opacity 0.3s;
+  /* 투명도 변화를 0.3초에 걸쳐 부드럽게 전환 */
+}
+
+.nav__link:hover {
+  opacity: 0.8;
+}
+
+/* 마우스 올리면 살짝 투명해짐 */
+.nav__link--active {
+  text-decoration: underline;
+}
+
+/* 현재 활성 메뉴에 밑줄 */
+
+/* "About" 라벨: 왼쪽 하단 큰 텍스트 */
+.hero__about-label {
+  position: absolute;
+  /* 절대 위치 */
+  left: var(--pad);
+  /* 왼쪽 여백 */
+  bottom: 15.3%;
+  /* 하단에서 15.3% 위 */
+  font-family: var(--f-display);
+  font-weight: 600;
+  font-size: min(96px, 5vw);
+  /* 96px 큰 글자 */
+  color: var(--c-muted);
+  /* 회색 반투명 */
+  z-index: 2;
+}
+
+/* ============================================
+   §2 — ABOUT INTRO (소개 텍스트 섹션)
+   영어/한글 설명이 중앙 정렬로 배치
+   ============================================ */
+
+.about-intro {
+  background: var(--c-bg);
+  /* 검정 배경 */
+  padding: min(80px, 4.167vw) var(--pad);
+  /* 상하 80px, 좌우 40px 패딩 */
+}
+
+.about-intro__content {
+  max-width: min(1200px, 62.5vw);
+  /* 최대 너비 1200px로 제한 (가독성) */
+  margin: 0 auto;
+  /* 가운데 정렬 */
+  text-align: center;
+  /* 텍스트 중앙 정렬 */
+}
+
+/* 영어 소개 텍스트 */
+.about-intro__en {
+  font-family: var(--f-display);
+  /* Oswald */
+  font-weight: 300;
+  /* Light (가벼운 굵기) */
+  font-size: min(32px, 1.667vw);
+  /* 32px */
+  color: var(--c-body);
+  /* 청록 회색 */
+  line-height: 1.6;
+  /* 줄 높이: 글자의 160% (넉넉한 행간) */
+  margin-bottom: min(24px, 1.25vw);
+  /* 하단 여백 24px */
+}
+
+/* 한글 소개 텍스트 */
+.about-intro__kr {
+  font-family: var(--f-kr);
+  /* Noto Sans KR (한글 폰트) */
+  font-weight: 300;
+  /* Light */
+  font-size: min(30px, 1.563vw);
+  /* 30px (영어보다 약간 작음) */
+  color: var(--c-body);
+  line-height: 1.7;
+  /* 줄 높이 170% (한글은 더 넓은 행간이 가독성 좋음) */
+  margin-bottom: min(20px, 1.042vw);
+}
+
+/* ============================================
+   §3 — STREETS GRID (Dark)
+   어두운 배경 위 사진 그리드: 3행 5열
+   중앙에 LP 스티커 오버레이
+   Figma: 사진 x=232~1693, side padding ≈ 230px
+   ============================================ */
+
+.streets-grid {
+  background: var(--c-bg);
+  /* 검정 배경 */
+  padding: min(40px, 2.083vw) min(230px, 12vw);
+  /* 상하 40px, 좌우 230px (넓은 여백) */
+  position: relative;
+  /* 자식 absolute 요소의 기준점 */
+  display: flex;
+  /* 자식(행들)을 유연 배치 */
+  flex-direction: column;
+  /* 행들을 세로로 쌓기 */
+  gap: min(22px, 1.146vw);
+  /* 행 사이 간격: 22px */
+}
+
+/* 사진 행: 5열 그리드 */
+.streets-grid__row {
+  display: grid;
+  /* CSS Grid 레이아웃 사용 */
+  grid-template-columns: repeat(5, 1fr);
+  /* 5개 동일 너비 열 (1fr = 남은 공간의 1/5) */
+  gap: min(22px, 1.146vw);
+  /* 열 사이 간격: 22px */
+}
+
+/* 사진 카드: 회전 효과가 적용된 컨테이너
+   rotate: CSS rotate 속성은 transform과 독립적 →
+   JS에서 transform을 바꿔도 rotate는 항상 유지됨
+   → 문서 더미 상태에서도 각 카드의 기울기가 살아있어 자연스러운 더미 효과 */
+.photo-card {
+  rotate: var(--rotate, 0deg);
+  /* HTML의 --rotate 값으로 회전 (transform과 독립) */
+  overflow: hidden;
+  /* 회전으로 넘치는 이미지 잘라냄 */
+  position: relative;
+  /* 내부 요소 위치 기준 */
+  border-radius: 2px;
+  /* 미세한 모서리: 실제 인화 사진 느낌 */
+}
+
+/* 사진 카드 이미지 */
+.photo-card img {
+  width: 100%;
+  /* 카드 너비에 맞춤 */
+  aspect-ratio: 264 / 352;
+  /* 세로형 3:4 비율 고정 (피그마 원본 사진 크기) */
+  object-fit: cover;
+  /* 비율 유지하며 영역 채움 */
+}
+
+/* Row 2 중앙 빈 셀: 스티커가 이 자리를 덮음 */
+.photo-card--spacer {
+  /* 빈 그리드 셀 — 스티커 오버레이 위치 확보용 */
+}
+
+/* 중간 행 래퍼: Row 2 + 스티커 + 라벨을 함께 묶어 상대 위치 기준 제공 */
+.streets-grid__mid {
+  position: relative;
+  /* 내부 absolute 요소(스티커, 라벨)의 위치 기준점 */
+}
+
+/* LP 스티커: 605×403 크기, Row 2 중앙에 오버레이 */
+.streets-grid__sticker {
+  position: absolute;
+  /* mid 래퍼 기준 절대 위치 */
+  left: 50%;
+  /* 가로 중앙 */
+  top: 50%;
+  /* 세로 중앙 */
+  translate: -50% -50%;
+  /* ↑ CSS 개별 translate 속성으로 중앙 배치
+     transform: translate()와 달리 rotate와 독립적으로 작동
+     적용 순서: translate → rotate → scale (CSS 스펙)
+     → 먼저 중앙으로 이동한 뒤, 그 자리에서 회전함 */
+  width: min(605px, 31.51vw);
+  /* 스티커 너비: 605px (피그마 원본) */
+  z-index: 100;
+  /* 사진 위에 표시 */
+  pointer-events: none;
+  /* 마우스 이벤트 무시 (아래 요소 클릭 가능) */
+  animation: spin 20s linear infinite;
+  /* ↑ 스티커 전체(LP + 뱃지 + 텍스트)가 20초에 1회전, 등속, 무한 반복
+     rotate 속성 기반이라 transform: translate 중앙 배치와 충돌 없음 */
+}
+
+/* LP 회전 키프레임:
+   from(0도) → to(360도) 한 바퀴 회전
+   rotate 속성 사용 → transform과 독립적이므로
+   translate(-50%,-50%) 중앙 배치가 깨지지 않음
+   linear 이징과 조합하면 등속 회전 (가감속 없이 일정하게 돌아감) */
+@keyframes spin {
+  from {
+    rotate: 0deg;
+  }
+
+  to {
+    rotate: 360deg;
+  }
+}
+
+/* 스티커 메인 이미지 (바이닐 레코드) */
+.sticker__img {
+  width: 100%;
+  /* 부모 너비에 맞춤 */
+  display: block;
+  /* inline 기본값의 하단 여백 제거 */
+  /* 회전 애니메이션은 부모(.streets-grid__sticker)에서 전체 적용 */
+}
+
+/* 뱃지 원형: 스티커 위의 작은 원형 라벨 (131px, -4.27도 회전) */
+.sticker__badge {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  /* 정중앙 배치 */
+  transform: rotate(-4.27deg);
+  width: min(131px, 6.82vw);
+  height: min(131px, 6.82vw);
+}
+
+/* 뱃지 배경 원 이미지 */
+.sticker__circle {
+  width: 100%;
+  /* 뱃지 전체 너비 */
+  height: 100%;
+  /* 뱃지 전체 높이 */
+  transition: filter 0.4s ease;
+  /* ↑ filter 속성 변화를 0.4초에 걸쳐 부드럽게 전환
+     호버 시 invert(1)가 적용될 때 서서히 반전됨 */
+}
+
+/* 뱃지 내부 텍스트 (MEET THE 2026 WEVSITES OF MEAN GIRS) */
+.sticker__text {
+  position: absolute;
+  /* 뱃지 위에 겹쳐서 표시 */
+  inset: 0;
+  /* 상하좌우 0 → 뱃지 전체 영역 차지 */
+  display: flex;
+  /* 유연 배치 */
+  flex-direction: column;
+  /* 텍스트를 세로로 나열 */
+  align-items: center;
+  /* 가로 중앙 정렬 */
+  justify-content: center;
+  /* 세로 중앙 정렬 */
+  font-family: var(--f-sticker);
+  /* Pretendard 폰트 */
+  font-size: min(19.68px, 1.025vw);
+  /* 19.68px (피그마 정밀값) */
+  color: #000;
+  /* 검정 텍스트 */
+  line-height: 1.2;
+  /* 줄 높이 120% */
+  letter-spacing: -0.59px;
+  /* 자간: -0.59px (글자 간격 좁힘) */
+  transition: color 0.4s ease;
+  /* ↑ 글자 색상 변화를 0.4초에 걸쳐 부드럽게 전환
+     호버 시 #000 → #fff 전환이 서서히 일어남 */
+}
+
+/* ── 호버: 뱃지 배경/글자 색상 반전 ──
+   filter: invert(1) → 밝은 배경이 어둡게, 어두운 부분이 밝게 반전
+   color: #fff → 검정 글자가 흰색으로 변경
+   transition이 있어 0.4초에 걸쳐 부드럽게 전환됨 */
+.streets-grid__sticker:hover .sticker__circle {
+  filter: invert(1);
+  /* 원형 배경 이미지의 색상을 완전 반전 (밝음↔어두움) */
+}
+
+.streets-grid__sticker:hover .sticker__text {
+  color: #fff;
+  /* 검정 글자 → 흰색 글자 (반전된 어두운 배경 위에서 가독성 확보) */
+}
+
+/* "Streets" 라벨: LP 스티커 위에 가로 중앙, 약간 위쪽 배치 */
+.streets-grid__label {
+  position: absolute;
+  /* mid 래퍼 기준 절대 위치 */
+  left: 50%;
+  /* 가로 중앙 */
+  top: 33%;
+  /* 위에서 33% (LP 스티커의 상단 1/3 지점) */
+  transform: translateX(-50%);
+  /* 자신 너비의 절반만큼 왼쪽으로 → 정확한 가운데 */
+  z-index: 6;
+  /* 스티커(z:5) 위에 표시 */
+}
+
+/* "Streets" 라벨 텍스트 스타일 */
+.streets-grid__label span {
+  background: var(--c-bg-card);
+  /* 배경: 어두운 회색 (#262626) */
+  padding: min(10px, 0.521vw) min(60px, 3.125vw);
+  /* 상하 10px, 좌우 60px */
+  font-family: var(--f-display);
+  /* Oswald */
+  font-weight: 300;
+  /* Light */
+  font-size: min(36px, 1.875vw);
+  /* 36px */
+  color: var(--c-accent);
+  /* 노랑-초록 강조색 */
+  display: inline-block;
+  /* 인라인이지만 padding/margin 적용 가능 */
+}
+
+/* ============================================
+   §4 — STREETS DESCRIPTION (거리 사진 설명)
+   영어/한글 설명 텍스트
+   ============================================ */
+
+.streets-desc {
+  background: var(--c-bg);
+  /* 검정 배경 */
+  padding: min(80px, 4.167vw) var(--pad);
+  /* 상하 80px, 좌우 40px */
+}
+
+.streets-desc__content {
+  max-width: min(1200px, 62.5vw);
+  /* 최대 너비 제한 */
+  margin: 0 auto;
+  /* 가운데 정렬 */
+  text-align: center;
+  /* 텍스트 중앙 */
+}
+
+/* 거리 설명 영어 텍스트 */
+.streets-desc__en {
+  font-family: var(--f-display);
+  /* Oswald */
+  font-weight: 300;
+  /* Light */
+  font-size: min(36px, 1.875vw);
+  /* 36px */
+  color: var(--c-body);
+  /* 청록 회색 */
+  line-height: 1.6;
+  /* 행간 160% */
+  margin-bottom: min(32px, 1.667vw);
+  /* 하단 여백 32px */
+}
+
+/* 거리 설명 한글 텍스트 */
+.streets-desc__kr {
+  font-family: var(--f-kr);
+  /* Noto Sans KR */
+  font-weight: 300;
+  font-size: min(30px, 1.563vw);
+  /* 30px */
+  color: var(--c-body);
+  line-height: 1.7;
+  /* 한글 행간 170% */
+  margin-bottom: min(20px, 1.042vw);
+}
+
+/* ============================================
+   §5 — ZINE SECTION (콜라주 잡지 섹션)
+   다양한 크기의 사진을 4열 그리드로 배치
+   ============================================ */
+
+.zine-section {
+  background: var(--c-bg);
+  /* 검정 배경 */
+  padding: min(40px, 2.083vw) var(--pad);
+  /* 상하 40px, 좌우 40px */
+}
+
+/* 진 콜라주 컨테이너: 자유 배치 콜라주
+   aspect-ratio로 피그마 원본 비율 유지 (1842×1617)
+   자식 요소를 position: absolute로 자유 배치 */
+.zine-section__collage {
+  position: relative;
+  /* 자식 absolute 요소의 위치 기준점 */
+  width: 100%;
+  aspect-ratio: 1842 / 1617;
+  /* 피그마 콜라주 영역 비율 고정 → 반응형에서도 비율 유지 */
+}
+
+/* 진 카드: 절대 위치 사진 컨테이너
+   각 카드의 위치/크기는 --modifier 클래스에서 지정 */
+.zine-card {
+  position: absolute;
+  /* 콜라주 컨테이너 기준 절대 배치 */
+  overflow: hidden;
+  /* 넘치는 이미지 잘라냄 */
+  border: 1px solid var(--c-border);
+  /* 청록 회색 1px 테두리 */
+  opacity: 0;
+  /* 기본 상태: 투명 (안 보임) → 호버 시 나타남 */
+  transition: opacity 0.4s ease, transform 0.3s;
+  /* opacity 0.4초에 걸쳐 서서히 등장 */
+}
+
+/* 진 카드 호버: 나타남 + 살짝 확대 */
+.zine-card:hover {
+  opacity: 1;
+  /* 투명 → 불투명: 마우스 올리면 사진이 서서히 등장 */
+  transform: scale(1.02);
+  /* 102%로 확대 */
+  z-index: 20 !important;
+  /* 모든 카드 위에 표시 (겹친 카드 위로) */
+}
+
+/* 진 카드 이미지 */
+.zine-card img {
+  width: 100%;
+  /* 카드 너비 맞춤 */
+  height: 100%;
+  /* 카드 높이 맞춤 */
+  object-fit: cover;
+  /* 비율 유지하며 채움 */
+}
+
+/* ── 각 카드의 위치 & 크기 ──
+   피그마 좌표를 콜라주 컨테이너(1842×1617) 기준 %로 변환
+   겹침 순서(z-index): 피그마 레이어 순서 반영 */
+
+/* 1) 공항 활주로 — 상단 중앙, 흰색 테두리 */
+.zine-card--1 {
+  left: 33.28%;
+  top: 0%;
+  width: 22.15%;
+  height: 44.84%;
+  border-color: #fff;
+  /* 흰색 테두리 (피그마 원본) */
+  z-index: 11;
+}
+
+/* 2) 갤러리 인테리어 — 좌측 대형 */
+.zine-card--2 {
+  left: 0%;
+  top: 13.98%;
+  width: 30.73%;
+  height: 46.63%;
+  z-index: 5;
+}
+
+/* 3) 석양 — 중앙 우측, 세로형 */
+.zine-card--3 {
+  left: 59.72%;
+  top: 10.45%;
+  width: 12.92%;
+  height: 26.53%;
+  z-index: 3;
+}
+
+/* 4) 비행기 날개 — 우측 상단, 가로형 + 그림자 */
+.zine-card--4 {
+  left: 76.39%;
+  top: 14.29%;
+  width: 23.62%;
+  height: 14.35%;
+  box-shadow: 0 4px 4px rgba(0, 0, 0, 0.25);
+  /* 피그마 원본 그림자 */
+  z-index: 2;
+}
+
+/* 5) 카페 식사 — 중앙 좌측, 세로형 */
+.zine-card--5 {
+  left: 15.80%;
+  top: 46.14%;
+  width: 20.96%;
+  height: 42.42%;
+  z-index: 7;
+}
+
+/* 6) 열차 안 사람들 — 우측 대형 + 그림자 */
+.zine-card--6 {
+  left: 75.08%;
+  top: 29.50%;
+  width: 24.92%;
+  height: 37.85%;
+  box-shadow: 0 4px 4px rgba(0, 0, 0, 0.25);
+  z-index: 10;
+}
+
+/* 7) 음식 — 소형 */
+.zine-card--7 {
+  left: 66.29%;
+  top: 46.57%;
+  width: 8.14%;
+  height: 15.89%;
+  z-index: 1;
+}
+
+/* 8) 동물 조형물 — 소형 */
+.zine-card--8 {
+  left: 56.57%;
+  top: 38.71%;
+  width: 8.90%;
+  height: 15.83%;
+  z-index: 6;
+}
+
+/* 9) 게시판 — 중앙 하단, 세로형 */
+.zine-card--9 {
+  left: 34.42%;
+  top: 48.42%;
+  width: 22.15%;
+  height: 44.90%;
+  z-index: 4;
+}
+
+/* 10) 두 사람 대화 — 좌측 하단 */
+.zine-card--10 {
+  left: 0%;
+  top: 67.35%;
+  width: 19.76%;
+  height: 32.65%;
+  z-index: 9;
+}
+
+/* 11) 산책로 — 우측 하단 */
+.zine-card--11 {
+  left: 63.46%;
+  top: 64.13%;
+  width: 18.78%;
+  height: 33.46%;
+  z-index: 8;
+}
+
+/* ============================================
+   §6 — WHITE GALLERY (흰색 배경 폴라로이드 갤러리)
+   회전된 폴라로이드 스타일 사진 배치
+   ============================================ */
+
+.gallery-white {
+  background: var(--c-white);
+  /* 흰색 배경 */
+  padding: min(64px, 3.333vw) var(--pad);
+  /* 상하 64px, 좌우 40px */
+  position: relative;
+  /* 내부 absolute 라벨의 위치 기준점 */
+  display: flex;
+  /* 행들을 세로로 쌓기 (streets-grid와 동일 패턴) */
+  flex-direction: column;
+  gap: min(24px, 1.25vw);
+  /* 행 사이 간격: 24px */
+}
+
+/* 중간 행 래퍼: Row 2 + Streets 라벨을 함께 묶어 상대 위치 기준 제공
+   (streets-grid__mid와 동일한 패턴) */
+.gallery-white__mid {
+  position: relative;
+  /* 내부 absolute 요소(라벨)의 위치 기준점 */
+}
+
+/* Row 2 중앙 빈 셀: Streets 라벨이 이 자리를 덮음 */
+.polaroid--spacer {
+  /* 빈 그리드 셀 — 라벨 오버레이 위치 확보용 */
+}
+
+/* "Streets" 라벨 (갤러리용): Row 2 중앙에 절대 배치
+   LP 스티커와 동일한 역할 (클릭 대상), 단 회전 없음 */
+.gallery-white__label {
+  position: absolute;
+  /* mid 래퍼 기준 절대 위치 */
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  /* ↑ 개별 translate 속성으로 중앙 배치 */
+  z-index: 100;
+  /* 모든 폴라로이드 위에 표시 */
+  pointer-events: none;
+  /* 초기엔 클릭 불가 → JS에서 auto로 변경 */
+}
+
+/* 갤러리 라벨 텍스트 */
+.gallery-white__label span {
+  background: var(--c-bg);
+  /* 검정 배경 (흰색 섹션에서 대비) */
+  padding: min(10px, 0.521vw) min(60px, 3.125vw);
+  /* 상하 10px, 좌우 60px */
+  border-radius: 3px;
+  /* 모서리 3px 라운드 */
+  font-family: var(--f-display);
+  font-weight: 300;
+  font-size: min(36px, 1.875vw);
+  color: var(--c-accent);
+  /* 노랑-초록 강조색 */
+}
+
+/* 갤러리 행: 5열 그리드 (streets-grid와 동일한 열 수) */
+.gallery-white__row {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  /* 5개 동일 너비 열 */
+  gap: var(--gap);
+  /* 16px 간격 */
+}
+
+/* 폴라로이드 카드: 회전 + 그림자 효과
+   rotate: CSS 개별 속성 → transform과 독립적
+   → JS에서 transform: translate()로 더미 이동해도 회전이 유지됨
+   (.photo-card와 동일한 이유로 rotate 사용) */
+.polaroid {
+  rotate: var(--rotate, 0deg);
+  /* HTML의 --rotate 값으로 회전 (transform과 독립) */
+  box-shadow: 0 min(4px, 0.208vw) min(4px, 0.208vw) rgba(0, 0, 0, 0.25);
+  /* ↑ 그림자: x=0 y=4px blur=4px 25% 검정 */
+  border-radius: 1px;
+  /* 아주 약간의 모서리 라운드 */
+  overflow: hidden;
+  /* 넘치는 이미지 잘라냄 */
+  transition: rotate 0.4s ease, scale 0.4s ease, box-shadow 0.3s;
+  /* ↑ 개별 속성별 전환: 회전(0.4초), 크기(0.4초), 그림자(0.3초) */
+}
+
+/* 폴라로이드 호버: 회전 해제 + 확대 + 강한 그림자 */
+.polaroid:hover {
+  rotate: 0deg;
+  /* 회전 제거 → 수평으로 돌아옴 */
+  scale: 1.05;
+  /* 105% 확대 */
+  box-shadow: 0 min(8px, 0.417vw) min(24px, 1.25vw) rgba(0, 0, 0, 0.2);
+  /* ↑ 더 큰 그림자: 떠오르는 느낌 */
+  z-index: 2;
+  /* 다른 카드 위에 표시 */
+}
+
+/* 폴라로이드 이미지 */
+.polaroid img {
+  width: 100%;
+  aspect-ratio: 265 / 354;
+  /* 세로형 비율 (피그마 원본) */
+  object-fit: cover;
+}
+
+/* ============================================
+   §7 — NATURE LANDSCAPE (자연 풍경)
+   2열 풍경 이미지
+   ============================================ */
+
+.nature-section {
+  background: var(--c-bg);
+  /* 검정 배경 */
+}
+
+/* 자연 이미지 2열 그리드 (패딩 없이 꽉 차게) */
+.nature-section__images {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  /* 2개 동일 너비 열 */
+}
+
+.nature-section__img {
+  overflow: hidden;
+  /* 넘치는 이미지 잘라냄 */
+}
+
+.nature-section__img img {
+  width: 100%;
+  aspect-ratio: 922 / 1045;
+  /* 세로형 비율 (피그마 원본) */
+  object-fit: cover;
+}
+
+/* ============================================
+   §8 — ABOUT / YAMBAMING (야밤잉 섹션)
+   콜라주 + 라벨 + 하단 사진
+   ============================================ */
+
+.about-section {
+  background: var(--c-bg-dark);
+  /* 약간 밝은 검정 배경 (#191919) */
+  padding: 0;
+  /* 캔버스가 풀 영역을 차지 */
+  position: relative;
+  overflow: hidden;
+}
+
+/* 캔버스 — 절대 위치 콜라주 컨테이너 */
+.about-section__canvas {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1920 / 1236;
+  /* 피그마 원본 비율 */
+}
+
+/* 좌측 장식 도트 패턴 (z:0) */
+.about-section__dots {
+  position: absolute;
+  left: 1.30%;
+  top: 2.59%;
+  width: 29.79%;
+  height: 94.90%;
+  opacity: 0.8;
+  /* 배경이라 약간 투명 */
+  z-index: 0;
+  pointer-events: none;
+  /* 드래그 시 간섭 방지 */
+}
+
+.about-section__dots img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* "Yambaming" 라벨 — 우상단 */
+.about-section__label {
+  position: absolute;
+  left: 75.42%;
+  top: 19.90%;
+  transform: translateX(-50%);
+  /* 중앙 정렬 */
+  font-family: var(--f-display);
+  font-weight: 300;
+  font-size: min(36px, 1.875vw);
+  color: var(--c-body);
+  z-index: 1;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+/* "Drag & order" 안내 — 중앙 */
+.about-section__sublabel {
+  position: absolute;
+  left: 50%;
+  top: 47.90%;
+  transform: translateX(-50%);
+  font-family: var(--f-display);
+  font-weight: 300;
+  font-size: min(36px, 1.875vw);
+  color: var(--c-body);
+  z-index: 1;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+/* ─── 드래그 가능한 포토 카드 (공통) ─── */
+.yamba-card {
+  position: absolute;
+  overflow: hidden;
+  border: 1px solid var(--c-border);
+  /* 청록 회색 테두리 */
+  cursor: grab;
+  translate: var(--drag-x, 0px) var(--drag-y, 0px);
+  /* 드래그 오프셋 — JS에서 업데이트 */
+  transition: box-shadow 0.2s;
+  touch-action: none;
+  /* 포인터 이벤트 전용 — 스크롤 간섭 방지 */
+  user-select: none;
+}
+
+.yamba-card:active {
+  cursor: grabbing;
+}
+
+/* 크롭 카드의 img — 컨테이너보다 크게 배치 후 잘라냄 */
+.yamba-card img {
+  position: absolute;
+  max-width: none;
+  pointer-events: none;
+  /* 이미지 드래그 방지 */
+}
+
+/* ─── 카드별 위치 + 크기 + 크롭 오프셋 ─── */
+
+/* 카드 1: 공원 장식 (큰 사각형, 좌상단) */
+.yamba-card--1 {
+  left: 20.63%;
+  top: 11.49%;
+  width: 18.59%;
+  height: 33.41%;
+  z-index: 3;
+}
+
+.yamba-card--1 img {
+  width: 321.48%;
+  height: 371.14%;
+  left: -37.68%;
+  top: -115.29%;
+}
+
+/* 카드 2: 니트 클로즈업 (세로형, 그림자) */
+.yamba-card--2 {
+  left: 54.74%;
+  top: 8.33%;
+  width: 8.85%;
+  height: 34.95%;
+  z-index: 4;
+  box-shadow: 0 4px 4px rgba(20, 7, 7, 0.49);
+}
+
+.yamba-card--2 img {
+  width: 704.17%;
+  height: 368.73%;
+  left: -318.83%;
+  top: -78.55%;
+}
+
+/* 카드 3: 회전된 카드 (171.04°) */
+.yamba-card--3 {
+  left: 39.22%;
+  top: 22.25%;
+  width: 11.75%;
+  height: 21.99%;
+  z-index: 5;
+  rotate: 171.04deg;
+  scale: 1 -1;
+  /* scaleY(-1) — 피그마 반전 효과 */
+}
+
+.yamba-card--3 img {
+  width: 605.04%;
+  height: 624.27%;
+  left: -350.56%;
+  top: -204.7%;
+}
+
+/* 카드 4: 니트 패턴 (우측 중간) */
+.yamba-card--4 {
+  left: 55.68%;
+  top: 44.90%;
+  width: 15.26%;
+  height: 14.40%;
+  z-index: 6;
+}
+
+.yamba-card--4 img {
+  width: 391.85%;
+  height: 863.36%;
+  left: -173.39%;
+  top: -403.66%;
+}
+
+/* 카드 5: 앉아있는 사람 (중앙 좌) */
+.yamba-card--5 {
+  left: 29.64%;
+  top: 47.57%;
+  width: 9.58%;
+  height: 23.46%;
+  z-index: 7;
+}
+
+.yamba-card--5 img {
+  width: 625.34%;
+  height: 526.98%;
+  left: -428.08%;
+  top: -241.2%;
+}
+
+/* 카드 6: 공원/새 풍경 (좌측) — 고유 이미지 */
+.yamba-card--6 {
+  left: 4.84%;
+  top: 51.13%;
+  width: 16.51%;
+  height: 20.95%;
+  z-index: 8;
+}
+
+.yamba-card--6 img {
+  width: 100%;
+  height: 100%;
+  left: 0;
+  top: 0;
+  object-fit: cover;
+}
+
+/* 카드 7: 작은 화분 (중앙) — 고유 이미지 */
+.yamba-card--7 {
+  left: 42.60%;
+  top: 55.50%;
+  width: 7.14%;
+  height: 16.26%;
+  z-index: 9;
+}
+
+.yamba-card--7 img {
+  width: 100%;
+  height: 100%;
+  left: 0;
+  top: 0;
+  object-fit: cover;
+}
+
+/* 카드 8: 놀이터 (우측) — 고유 이미지 */
+.yamba-card--8 {
+  left: 73.02%;
+  top: 49.19%;
+  width: 10.36%;
+  height: 17.23%;
+  z-index: 10;
+}
+
+.yamba-card--8 img {
+  width: 100%;
+  height: 100%;
+  left: 0;
+  top: 0;
+  object-fit: cover;
+}
+
+/* 카드 9: 파란 천 (우측 중하단) */
+.yamba-card--9 {
+  left: 54.74%;
+  top: 61.08%;
+  width: 11.15%;
+  height: 14.32%;
+  z-index: 11;
+}
+
+.yamba-card--9 img {
+  width: 537.06%;
+  height: 863.36%;
+  left: -241.18%;
+  top: -495.15%;
+}
+
+/* 카드 10: 나무 상자 (중앙 하단) */
+.yamba-card--10 {
+  left: 42.60%;
+  top: 77.18%;
+  width: 17.92%;
+  height: 12.22%;
+  z-index: 12;
+}
+
+.yamba-card--10 img {
+  width: 334.43%;
+  height: 1014.44%;
+  left: -119.41%;
+  top: -687.64%;
+}
+
+/* 카드 11: 책들 (좌측 하단) — 고유 이미지 */
+.yamba-card--11 {
+  left: 17.76%;
+  top: 75.40%;
+  width: 20.68%;
+  height: 16.83%;
+  z-index: 13;
+}
+
+.yamba-card--11 img {
+  width: 100%;
+  height: 100%;
+  left: 0;
+  top: 0;
+  object-fit: cover;
+}
+
+/* 카드 12: 바구니 (우측 하단) */
+.yamba-card--12 {
+  left: 70.94%;
+  top: 72.41%;
+  width: 14.48%;
+  height: 16.75%;
+  z-index: 14;
+}
+
+.yamba-card--12 img {
+  width: 413.12%;
+  height: 737.78%;
+  left: -272.43%;
+  top: -480.78%;
+}
+
+/* ============================================
+   §9 — CLOSING (클로징 이미지)
+   2열 큰 이미지 + 작은 썸네일
+   ============================================ */
+
+.closing-section {
+  background: var(--c-bg);
+  padding: min(64px, 3.333vw) var(--pad);
+}
+
+/* 클로징 캔버스 — 절대 위치 레이아웃 */
+.closing-section__canvas {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1846 / 1167;
+  /* 피그마 원본 비율 */
+}
+
+/* 좌/우/썸네일 공통 */
+.closing__left,
+.closing__right,
+.closing__thumb {
+  position: absolute;
+  overflow: hidden;
+}
+
+.closing__left img,
+.closing__right img,
+.closing__thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* 좌측 배경 이미지 (47.4%) */
+.closing__left {
+  left: 0;
+  top: 0;
+  width: 47.40%;
+  height: 100%;
+}
+
+/* 우측 이미지 (50.65%) — 좌측과 ~2% 갭 */
+.closing__right {
+  left: 49.35%;
+  top: 0;
+  width: 50.65%;
+  height: 100%;
+}
+
+/* 좌측 위 작은 썸네일 오버레이 — 스크롤 시 우측으로 이동 */
+.closing__thumb {
+  left: 20.10%;
+  top: 16.79%;
+  width: 10.02%;
+  height: 20.65%;
+  z-index: 2;
+  /* 좌측 배경 위에 올림 */
+  will-change: transform;
+  /* GPU 가속 — 스크롤 애니메이션 성능 최적화 */
+}
+
+/* ============================================
+   §10 — REFLECTION (회고 / 반사 효과 섹션)
+   반전된 이미지와 오버레이로 대칭 효과 연출
+   ============================================ */
+
+.reflection-section {
+  background: var(--c-bg);
+  padding: min(64px, 3.333vw) var(--pad);
+  text-align: center;
+  /* 텍스트 중앙 정렬 */
+}
+
+/* "Mean girls" 타이틀 — 캔버스 중앙 갭 상단 */
+.ref-title {
+  position: absolute;
+  left: 40.42%;
+  right: 41.33%;
+  top: 0;
+  bottom: 90%;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-family: var(--f-display);
+  font-weight: 600;
+  font-size: 3rem;
+  color: var(--c-nav);
+  margin: 0;
+  padding: 0;
+}
+
+/* 반사 이미지 캔버스 — 절대 위치 콜라주 */
+.reflection-section__canvas {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1868 / 887;
+  /* 피그마 원본 비율 */
+  overflow: hidden;
+}
+
+/* ─── 배경 이미지 (z:1) ─── */
+.ref-bg {
+  position: absolute;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.ref-bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* 좌측 배경 — 정방향 */
+.ref-bg--left {
+  left: 0;
+  top: 0;
+  width: 40.42%;
+  height: 100%;
+}
+
+/* 우측 배경 — 좌우 반전 */
+.ref-bg--right {
+  right: 0;
+  top: 0;
+  width: 41.33%;
+  height: 100%;
+}
+
+.ref-bg--right img {
+  transform: scaleX(-1);
+  /* 좌우 반전 (거울 효과) */
+}
+
+/* ─── 씬 크롭 패널 (z:2) ─── */
+/* 배경 이미지의 일부분을 잘라낸 오버레이 패널 */
+.ref-crop {
+  position: absolute;
+  overflow: hidden;
+  z-index: 2;
+  box-shadow: 0 4px 4px rgba(255, 255, 255, 0.25);
+  /* 흰색 그림자 — 어두운 배경에서 빛나는 효과 */
+}
+
+.ref-crop img {
+  position: absolute;
+  max-width: none;
+  /* img 크기 제한 해제 — 컨테이너보다 크게 배치 */
+}
+
+/* 좌측 크롭 1 (정방향) */
+.ref-crop--l1 {
+  left: 18.13%;
+  top: 12.73%;
+  width: 14.30%;
+  height: 39.20%;
+}
+
+.ref-crop--l1 img {
+  width: 283%;
+  height: 290%;
+  left: -126%;
+  top: -32%;
+}
+
+/* 좌측 크롭 2 (좌우반전) */
+.ref-crop--l2 {
+  left: 31.35%;
+  top: 12.73%;
+  width: 13.27%;
+  height: 39.20%;
+  transform: scaleX(-1);
+  /* 컨테이너 전체 좌우반전 */
+}
+
+.ref-crop--l2 img {
+  width: 305%;
+  height: 290%;
+  left: -138%;
+  top: -32%;
+}
+
+/* 좌측 크롭 3 (좌우반전) */
+.ref-crop--l3 {
+  left: 44.51%;
+  top: 12.73%;
+  width: 13.27%;
+  height: 39.20%;
+  transform: scaleX(-1);
+}
+
+.ref-crop--l3 img {
+  width: 305%;
+  height: 290%;
+  left: -138%;
+  top: -32%;
+}
+
+/* 우측 크롭 1 (정방향) */
+.ref-crop--r1 {
+  left: 40.38%;
+  top: 12.73%;
+  width: 14.30%;
+  height: 39.20%;
+}
+
+.ref-crop--r1 img {
+  width: 283%;
+  height: 290%;
+  left: -126%;
+  top: -32%;
+}
+
+/* 우측 크롭 2 (좌우반전) */
+.ref-crop--r2 {
+  left: 53.60%;
+  top: 12.73%;
+  width: 13.27%;
+  height: 39.20%;
+  transform: scaleX(-1);
+}
+
+.ref-crop--r2 img {
+  width: 305%;
+  height: 290%;
+  left: -138%;
+  top: -32%;
+}
+
+/* 우측 크롭 3 (좌우반전) */
+.ref-crop--r3 {
+  left: 66.77%;
+  top: 12.73%;
+  width: 13.27%;
+  height: 39.20%;
+  transform: scaleX(-1);
+}
+
+.ref-crop--r3 img {
+  width: 305%;
+  height: 290%;
+  left: -138%;
+  top: -32%;
+}
+
+/* ─── 책장 오버레이 (z:3) ─── */
+/* 중앙부에 책장 이미지를 덧씌우는 레이어 */
+.ref-book {
+  position: absolute;
+  overflow: hidden;
+  z-index: 3;
+}
+
+.ref-book img {
+  position: absolute;
+  max-width: none;
+}
+
+/* 좌측 큰 책장 (좌우반전) */
+.ref-book--l1 {
+  left: 28.00%;
+  top: 14.32%;
+  width: 29.78%;
+  height: 36.13%;
+  transform: scaleX(-1);
+}
+
+.ref-book--l1 img {
+  width: 100%;
+  height: 309%;
+  left: -0.08%;
+  top: -123%;
+}
+
+/* 좌측 작은 책장 (정방향) */
+.ref-book--l2 {
+  left: 18.72%;
+  top: 14.32%;
+  width: 26.65%;
+  height: 36.13%;
+}
+
+.ref-book--l2 img {
+  width: 112%;
+  height: 309%;
+  left: -0.09%;
+  top: -123%;
+}
+
+/* 우측 큰 책장 (좌우반전) */
+.ref-book--r1 {
+  left: 54.68%;
+  top: 14.31%;
+  width: 25.79%;
+  height: 36.17%;
+  transform: scaleX(-1);
+}
+
+.ref-book--r1 img {
+  width: 116%;
+  height: 309%;
+  left: -0.03%;
+  top: -123%;
+}
+
+/* 우측 작은 책장 (정방향) */
+.ref-book--r2 {
+  left: 40.97%;
+  top: 14.31%;
+  width: 16.87%;
+  height: 36.17%;
+}
+
+.ref-book--r2 img {
+  width: 177%;
+  height: 309%;
+  left: -0.07%;
+  top: -123%;
+}
+
+/* ─── 중앙 갭 footer 텍스트 (z:4) ─── */
+/* 좌측(40.42%)~우측(58.67%) 사이 갭에 배치 */
+.ref-footer {
+  position: absolute;
+  left: 40.42%;
+  right: 41.33%;
+  bottom: 0;
+  top: 52%;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 0;
+  margin: 0;
+  overflow: hidden;
+}
+
+/* ============================================
+   §11 — FOOTER (푸터)
+   감사 메시지 + 이메일 연락처
+   ============================================ */
+
+.footer-section {
+  background: var(--c-bg);
+  padding: min(40px, 2.083vw) 0;
+  /* 하단 약간의 여백만 */
+}
+
+/* 푸터 영어 텍스트 */
+.footer__en {
+  font-family: var(--f-display);
+  font-weight: 300;
+  font-size: 1rem;
+  color: var(--c-light);
+  line-height: 1.5;
+  margin: 0 0 0.75rem;
+}
+
+/* 푸터 한글 텍스트 */
+.footer__kr {
+  font-family: var(--f-kr);
+  font-weight: 300;
+  font-size: 0.6rem;
+  color: var(--c-light);
+  line-height: 1.6;
+  margin: 0 0 0rem;
+}
+
+/* 이메일 주소 */
+.footer__email {
+  font-family: var(--f-display);
+  font-weight: 300;
+  font-size: 0.875rem;
+  color: #abbdc3;
+  margin: 0.75rem 0 0;
+}
+
+/* ============================================
+   SCROLL ANIMATIONS (스크롤 페이드인 애니메이션)
+   IntersectionObserver로 뷰포트에 들어올 때 트리거됨
+   ============================================ */
+
+/* 초기 상태: 투명 + 아래로 30px 이동 */
+.fade-in {
+  opacity: 0;
+  /* 완전 투명 */
+  transform: translateY(min(30px, 1.563vw));
+  /* 아래로 30px 밀어놓기 */
+  transition: opacity 0.7s ease, transform 0.7s ease;
+  /* 0.7초에 걸쳐 부드럽게 전환 */
+}
+
+/* 보이는 상태: 불투명 + 원래 위치로 올라옴 */
+.fade-in.is-visible {
+  opacity: 1;
+  /* 완전 불투명 */
+  transform: translateY(0);
+  /* 원래 위치로 복귀 */
+}
+
+/* ============================================
+   ≤ 1400px — TABLET 반응형
+   vw 스케일링 종료 → 고정 px 값 사용
+   레이아웃을 더 작은 화면에 맞게 재배치
+   ============================================ */
+
+@media (max-width: 1400px) {
+  :root {
+    --pad: 24px;
+    /* 패딩 축소: 40px → 24px */
+    --gap: 12px;
+    /* 갭 축소: 16px → 12px */
+  }
+
+  /* Hero → 세로 스택으로 변경 (가로 나란히 → 위아래 쌓기) */
+  .hero {
+    aspect-ratio: auto;
+    /* 고정 비율 해제 */
+    min-height: auto;
+    /* 최소 높이 해제 */
+    padding-bottom: 120px;
+    /* 하단에 여유 공간 (내비게이션 위치용) */
+  }
+
+  .hero__images {
+    position: relative;
+    /* absolute에서 relative로 변경 (흐름에 참여) */
+    flex-direction: column;
+    /* 가로 → 세로 방향 변경 */
+    padding: 80px 0 0;
+    /* 상단 80px 패딩만 */
+    gap: 16px;
+  }
+
+  .hero__img-left,
+  .hero__img-right {
+    flex: none;
+    /* flex 비율 해제 */
+    width: 100%;
+    /* 전체 너비 사용 */
+  }
+
+  .hero__img-left img,
+  .hero__img-right img {
+    height: 400px;
+    /* 고정 높이 400px */
+  }
+
+  /* 데스크톱 전용 요소 숨김 */
+  .hero__logo {
+    display: none;
+  }
+
+  /* 로고 숨김 */
+  .hero__side-text {
+    display: none;
+  }
+
+  /* 사이드 텍스트 숨김 */
+  .hero__about-label {
+    display: none;
+  }
+
+  /* About 라벨 숨김 */
+
+  .hero__title {
+    top: auto;
+    /* top 위치 해제 */
+    bottom: 140px;
+    /* 하단 기준 위치 */
+    left: 24px;
+    font-size: 64px;
+    /* 크기 축소: 128px → 64px */
+  }
+
+  .hero__nav {
+    right: auto;
+    /* right 해제 */
+    left: 50%;
+    /* 가운데 정렬 */
+    transform: translateX(-50%);
+    /* 중앙 보정 */
+    bottom: 40px;
+    gap: 24px;
+  }
+
+  .nav__link {
+    font-size: 24px;
+  }
+
+  /* 내비 글자 크기 축소 */
+
+  /* Streets grid → 패딩 축소 + 3열로 변경 */
+  .streets-grid {
+    padding: 40px 24px;
+    /* 좌우 패딩 대폭 축소: 230px → 24px */
+  }
+
+  .streets-grid__row {
+    grid-template-columns: repeat(3, 1fr);
+    /* 5열 → 3열 */
+    gap: 12px;
+  }
+
+  .streets-grid__sticker {
+    display: none;
+  }
+
+  /* 스티커 숨김 (공간 부족) */
+  .photo-card--spacer {
+    display: none;
+  }
+
+  /* 빈 셀 숨김 */
+
+  /* Streets 라벨 → 일반 흐름으로 변경 (absolute 해제) */
+  .streets-grid__label {
+    position: static;
+    /* absolute → static (흐름에 참여) */
+    transform: none;
+    /* 변환 제거 */
+    display: flex;
+    /* 유연 배치 */
+    justify-content: center;
+    /* 가운데 정렬 */
+    padding: 16px 0;
+    /* 상하 여백 */
+  }
+
+  /* Zine 콜라주: 태블릿에서는 aspect-ratio만 유지 (자동 축소) */
+
+  /* 갤러리 라벨 → 일반 흐름으로 변경 (absolute 해제) */
+  .gallery-white__label {
+    position: static;
+    translate: none;
+    display: flex;
+    justify-content: center;
+    padding: 16px 0;
+    pointer-events: auto;
+  }
+
+  /* 갤러리 spacer 숨김 (라벨이 흐름에 들어가므로 불필요) */
+  .polaroid--spacer {
+    display: none;
+  }
+
+  /* 갤러리 → 3열로 축소 */
+  .gallery-white__row {
+    grid-template-columns: repeat(3, 1fr);
+    /* 5열 → 3열 */
+  }
+
+  /* 도트 패턴 숨김 (태블릿 이하) */
+  .about-section__dots {
+    display: none;
+  }
+
+  /* 라벨 텍스트 크기 축소 */
+  .streets-grid__label span,
+  .gallery-white__label span {
+    font-size: 28px;
+    /* 36px → 28px */
+    padding: 8px 40px;
+    /* 패딩도 축소 */
+  }
+
+  .about-section__label,
+  .about-section__sublabel {
+    font-size: 28px;
+    position: static;
+    transform: none;
+    text-align: center;
+    /* 캔버스 밖 일반 플로우로 전환 */
+  }
+
+  /* 소개/설명 섹션 패딩 축소 */
+  .about-intro {
+    padding: 60px 24px;
+  }
+
+  .streets-desc {
+    padding: 60px 24px;
+  }
+
+  /* 소개/설명 글자 크기 축소 */
+  .about-intro__en {
+    font-size: 24px;
+    margin-bottom: 18px;
+  }
+
+  .about-intro__kr {
+    font-size: 22px;
+    margin-bottom: 16px;
+  }
+
+  .streets-desc__en {
+    font-size: 26px;
+    margin-bottom: 24px;
+  }
+
+  .streets-desc__kr {
+    font-size: 22px;
+    margin-bottom: 16px;
+  }
+
+  .ref-title {
+    position: relative;
+    left: auto;
+    right: auto;
+    top: auto;
+    bottom: auto;
+    font-size: 2.5rem;
+    margin: 0 0 1rem;
+  }
+
+  /* ref-footer → 캔버스 아래로 분리 */
+  .ref-footer {
+    position: relative;
+    left: auto;
+    right: auto;
+    top: auto;
+    bottom: auto;
+    padding: 0;
+  }
+
+  .footer__en {
+    font-size: 1rem;
+    margin: 0 0 1rem;
+  }
+
+  .footer__kr {
+    font-size: 0.875rem;
+    margin: 0 0 0.5rem;
+  }
+
+  .footer__email {
+    font-size: 0.875rem;
+    margin: 1rem 0 0;
+  }
+
+  .footer-section {
+    padding: 24px;
+  }
+
+  .nature-section__img img {
+    aspect-ratio: 3 / 2;
+  }
+
+  /* 세로형 → 가로형 비율 변경 */
+}
+
+/* ============================================
+   ≤ 768px — MOBILE 반응형
+   대부분 2열 또는 1열로 재배치
+   ============================================ */
+
+@media (max-width: 768px) {
+  :root {
+    --pad: 16px;
+    /* 패딩 더 축소 */
+    --gap: 10px;
+    /* 갭 더 축소 */
+  }
+
+  .hero__images {
+    padding-top: 40px;
+  }
+
+  /* 상단 패딩 축소 */
+
+  .hero__img-left img,
+  .hero__img-right img {
+    height: 260px;
+    /* 이미지 높이 축소: 400px → 260px */
+  }
+
+  .hero__title {
+    font-size: 40px;
+    /* 타이틀 축소: 64px → 40px */
+    left: 16px;
+    bottom: 110px;
+  }
+
+  .hero__nav {
+    flex-wrap: wrap;
+    /* 메뉴가 길면 다음 줄로 넘김 */
+    justify-content: center;
+    gap: 12px;
+    width: 92%;
+    /* 화면 너비의 92% */
+    bottom: 24px;
+  }
+
+  .nav__link {
+    font-size: 16px;
+  }
+
+  /* 대부분 2열 그리드로 변경 */
+  .streets-grid {
+    padding: 24px 16px;
+  }
+
+  .streets-grid__row {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+
+  /* Zine 콜라주: 모바일에서도 aspect-ratio 유지 (자동 축소) */
+
+  .gallery-white__row {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  /* 4열 → 2열 */
+  .nature-section__images {
+    grid-template-columns: 1fr;
+  }
+
+  /* 캔버스 비율 조정 (모바일) */
+  .about-section__canvas {
+    aspect-ratio: 1 / 1.2;
+  }
+
+  /* 클로징 캔버스: 모바일에서 세로로 재배치 */
+  .closing-section__canvas {
+    aspect-ratio: auto;
+    /* 비율 해제 — 세로 스택 전환 */
+    display: flex;
+    flex-direction: column;
+    gap: min(16px, 2vw);
+  }
+
+  .closing__left,
+  .closing__right,
+  .closing__thumb {
+    position: relative;
+    /* absolute → relative 전환 */
+    width: 100%;
+    height: auto;
+    left: auto;
+    top: auto;
+  }
+
+  .closing__left img,
+  .closing__right img {
+    aspect-ratio: 3 / 4;
+    /* 세로형 비율 유지 */
+  }
+
+  .closing__thumb {
+    order: 1;
+    /* 좌측 이미지 다음에 배치 */
+    width: 120px;
+    height: auto;
+    margin: 0 auto;
+    z-index: auto;
+  }
+
+  .closing__thumb img {
+    aspect-ratio: 185 / 241;
+  }
+
+  .closing__right {
+    order: 2;
+  }
+
+  /* 반사 캔버스: 모바일에서 비율 조정 */
+  .reflection-section__canvas {
+    aspect-ratio: 4 / 3;
+    /* 좁은 화면에서 더 세로로 */
+  }
+
+  .photo-card img {
+    aspect-ratio: 1 / 1.2;
+  }
+
+  /* 비율 변경: 3:4 → 1:1.2 (약간 덜 세로) */
+  .nature-section__img img {
+    aspect-ratio: 16 / 9;
+  }
+
+  /* 와이드스크린 비율로 변경 */
+
+  .closing__thumb {
+    width: 100px;
+    /* 더 작은 화면에서 썸네일 축소 */
+  }
+
+  /* 라벨 텍스트 더 축소 */
+  .streets-grid__label span,
+  .gallery-white__label span {
+    font-size: 20px;
+    /* 28px → 20px */
+    padding: 6px 28px;
+  }
+
+  .about-section__label,
+  .about-section__sublabel {
+    font-size: 20px;
+    position: static;
+    transform: none;
+    text-align: center;
+  }
+
+  .about-intro,
+  .streets-desc {
+    padding: 36px 16px;
+  }
+
+  /* 본문 텍스트 크기 축소 */
+  .about-intro__en {
+    font-size: 18px;
+  }
+
+  .about-intro__kr {
+    font-size: 16px;
+  }
+
+  .streets-desc__en {
+    font-size: 18px;
+    margin-bottom: 16px;
+  }
+
+  .streets-desc__kr {
+    font-size: 16px;
+    margin-bottom: 12px;
+  }
+
+  .ref-title {
+    position: relative;
+    left: auto;
+    right: auto;
+    top: auto;
+    bottom: auto;
+    font-size: 2rem;
+    margin: 0 0 0.75rem;
+  }
+
+  /* ref-footer 모바일 */
+  .ref-footer {
+    position: relative;
+    left: auto;
+    right: auto;
+    top: auto;
+    bottom: auto;
+    padding: 0;
+  }
+
+  .footer__en {
+    font-size: 0.875rem;
+    margin: 0 0 0.75rem;
+  }
+
+  .footer__kr {
+    font-size: 0.8125rem;
+    margin: 0 0 0.375rem;
+  }
+
+  .footer__email {
+    font-size: 0.8125rem;
+    margin: 0.75rem 0 0;
+  }
+
+  .footer-section {
+    padding: 16px;
+  }
+
+  .closing__thumb {
+    width: 80px;
+    /* 최소 화면에서 썸네일 더 축소 */
+  }
+}

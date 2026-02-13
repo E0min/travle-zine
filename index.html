@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Travelzine — Mean Girls</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;600&family=Archivo+Black&family=Noto+Sans+KR:wght@300;400&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet"
+    href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <!-- ====== HERO SECTION ====== -->
+  <section class="hero" id="home">
+    <p class="hero__logo">Mean girls</p>
+
+    <div class="hero__images">
+      <div class="hero__img-left">
+        <img src="assets/hero-left.png" alt="Mean girls portrait left" />
+      </div>
+      <div class="hero__img-right">
+        <img src="assets/hero-right.png" alt="Mean girls portrait right" />
+        <div class="hero__side-text">
+          <span class="side-text__item side-text__muted">Mean girls</span>
+          <span class="side-text__item">Travel</span>
+          <span class="side-text__item side-text__light">Zine</span>
+          <span class="side-text__item side-text__light">Stories</span>
+          <span class="side-text__item side-text__light">Streets</span>
+          <span class="side-text__item side-text__muted-low">About</span>
+        </div>
+      </div>
+    </div>
+
+    <h1 class="hero__title">Mean girls</h1>
+
+    <nav class="hero__nav">
+      <a href="#home" class="nav__link nav__link--active">Home</a>
+      <a href="#travel" class="nav__link">Travel</a>
+      <a href="#zine" class="nav__link">Zine</a>
+      <a href="#stories" class="nav__link">Stories</a>
+      <a href="#streets" class="nav__link">Streets</a>
+      <a href="#about" class="nav__link">About</a>
+    </nav>
+
+    <p class="hero__about-label">About</p>
+  </section>
+
+  <!-- ====== ABOUT SECTION ====== -->
+  <section class="about-intro" id="travel">
+    <div class="about-intro__content">
+      <p class="about-intro__en">
+        This project is a personal work that reinterprets my trip to Australia through graphics and photography.
+        It documents scenes experienced while moving between the city and nature in Noosa, and takes the form of an
+        expanded scrapbook—
+        starting from simple photographs and extending into collages and animations.
+      </p>
+      <p class="about-intro__en">
+        In this project, the city is not treated as an architectural backdrop, but exists as a landscape connected to
+        nature.
+        The images capture scenes encountered while moving along the boundary between the city and the natural
+        environment.
+      </p>
+      <p class="about-intro__kr">
+        이 작업은 호주 여행을 그래픽과 사진으로 재해석한 개인 프로젝트예요.
+        누사(Noosa)에서 도시와 자연을 오가며 경험한 장면들을 기록했고,
+        단순한 사진에서 출발해 콜라주와 애니메이션으로 확장되는 일종의 '확장된 스크랩북' 형태를 띠고 있어요.
+      </p>
+      <p class="about-intro__kr">
+        이 프로젝트에서 도시는 건축적인 배경이 아니라 자연과 이어진 하나의 풍경으로 존재해요.
+        이미지들은 도시와 자연 사이, 그 경계에서 이동하며 마주친 장면들을 담고 있어요.
+      </p>
+    </div>
+  </section>
+
+  <!-- ====== STREETS GRID — Dark ====== -->
+  <section class="streets-grid" id="streets">
+    <!-- Row 1: 5 photos -->
+    <div class="streets-grid__row">
+      <div class="photo-card" style="--rotate: -2.61deg">
+        <img src="assets/street-03.png" alt="Street scene" />
+      </div>
+      <div class="photo-card" style="--rotate: 0deg">
+        <img src="assets/street-15.png" alt="Street scene" />
+      </div>
+      <div class="photo-card" style="--rotate: 0deg">
+        <img src="assets/street-04.png" alt="Street scene" />
+      </div>
+      <div class="photo-card" style="--rotate: 0.44deg">
+        <img src="assets/street-02.png" alt="Street scene" />
+      </div>
+      <div class="photo-card" style="--rotate: 2.23deg">
+        <img src="assets/street-01.png" alt="Street scene" />
+      </div>
+    </div>
+
+    <!-- Row 2: 4 photos + sticker overlay in center -->
+    <div class="streets-grid__mid">
+      <div class="streets-grid__row">
+        <div class="photo-card" style="--rotate: 0deg">
+          <img src="assets/street-13.png" alt="Street scene" />
+        </div>
+        <div class="photo-card" style="--rotate: 0deg">
+          <img src="assets/street-11.png" alt="Street scene" />
+        </div>
+        <div class="photo-card--spacer"></div>
+        <div class="photo-card" style="--rotate: 0deg">
+          <img src="assets/street-10.png" alt="Street scene" />
+        </div>
+        <div class="photo-card" style="--rotate: 1.36deg">
+          <img src="assets/street-06.png" alt="Street scene" />
+        </div>
+      </div>
+
+      <!-- Sticker badge (overlay) -->
+      <div class="streets-grid__sticker">
+        <img src="assets/hero-sticker.png" alt="Sticker" class="sticker__img" />
+        <div class="sticker__badge">
+          <img src="assets/sticker-circle.svg" alt="" class="sticker__circle" />
+          <div class="sticker__text">
+            <span>MEET</span>
+            <span>THE 2026</span>
+            <span>WEVSITES OF</span>
+            <span>MEAN</span>
+            <span>GIRS</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Row 3: 5 photos -->
+    <div class="streets-grid__row">
+      <div class="photo-card" style="--rotate: 1.23deg">
+        <img src="assets/street-05.png" alt="Street scene" />
+      </div>
+      <div class="photo-card" style="--rotate: -2.93deg">
+        <img src="assets/street-07.png" alt="Street scene" />
+      </div>
+      <div class="photo-card" style="--rotate: 0deg">
+        <img src="assets/street-08.png" alt="Street scene" />
+      </div>
+      <div class="photo-card" style="--rotate: 0deg">
+        <img src="assets/street-09.png" alt="Street scene" />
+      </div>
+      <div class="photo-card" style="--rotate: 1.97deg">
+        <img src="assets/street-12.png" alt="Street scene" />
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== STREETS DESCRIPTION ====== -->
+  <section class="streets-desc">
+    <div class="streets-desc__content">
+      <p class="streets-desc__en">
+        When walking or moving through a place, everything keeps shifting, so it's hard to hold on to a single feeling
+        or atmosphere for long.
+        That's why I photograph the same street on different days, at different times, and in different states of mind.
+      </p>
+      <p class="streets-desc__en">
+        These photographs are not meant to make the street look special. They collect what is actually seen while
+        passing through.
+        Because everything is constantly in motion, I can't look for very long, but these are moments I wanted to hold
+        on to, even briefly.
+      </p>
+      <p class="streets-desc__kr">
+        길을 걷거나 이동할 때는 계속 움직이고 있어서 순간의 감정이나 분위기를 오래 간직하기는 어려워요.
+        그래서 같은 길이라도 다른 날, 다른 시간, 다른 상태의 나로 사진을 남겨요.
+      </p>
+      <p class="streets-desc__kr">
+        이 사진들은 길을 특별하게 보이게 하려는 게 아니라, 지나가면서 실제로 보게 되는 것들을 모아둔 거예요.
+        계속 움직이고 있어서 오래 바라보지는 못하지만, 그 순간만큼은 간직하고 싶어서 찍은 장면들이에요.
+      </p>
+    </div>
+  </section>
+
+  <!-- ====== ZINE / TRAVEL SECTION ====== -->
+  <!-- 자유 배치 콜라주: 11장의 사진이 다양한 크기로 겹치며 배치 -->
+  <!-- 피그마 기준: 1842×1617 영역, 절대 위치 + 퍼센트 좌표 -->
+  <section class="zine-section" id="zine">
+    <div class="zine-section__collage">
+      <!-- 공항 활주로 (상단 중앙, 흰색 테두리) -->
+      <div class="zine-card zine-card--1">
+        <img src="assets/zine-04.png" alt="Airport tarmac" />
+      </div>
+      <!-- 갤러리 인테리어 (좌측 대형) -->
+      <div class="zine-card zine-card--2">
+        <img src="assets/zine-03.png" alt="Gallery interior" />
+      </div>
+      <!-- 석양 (중앙 우측, 세로형) -->
+      <div class="zine-card zine-card--3">
+        <img src="assets/zine-01.png" alt="Sunset" />
+      </div>
+      <!-- 비행기 날개 (우측 상단, 가로형, 그림자) -->
+      <div class="zine-card zine-card--4">
+        <img src="assets/zine-06.png" alt="Airplane wing" />
+      </div>
+      <!-- 카페에서 식사 (중앙 좌측, 세로형) -->
+      <div class="zine-card zine-card--5">
+        <img src="assets/collage-main.png" alt="Cafe scene" />
+      </div>
+      <!-- 열차 안 사람들 (우측 대형, 그림자) -->
+      <div class="zine-card zine-card--6">
+        <img src="assets/zine-07.png" alt="People on train" />
+      </div>
+      <!-- 음식 (소형) -->
+      <div class="zine-card zine-card--7">
+        <img src="assets/zine-08.png" alt="Food" />
+      </div>
+      <!-- 동물 조형물 (소형) -->
+      <div class="zine-card zine-card--8">
+        <img src="assets/zine-02.png" alt="Dog statues" />
+      </div>
+      <!-- 게시판 (중앙 하단, 세로형) -->
+      <div class="zine-card zine-card--9">
+        <img src="assets/street-14.png" alt="Bulletin board" />
+      </div>
+      <!-- 두 사람 대화 (좌측 하단) -->
+      <div class="zine-card zine-card--10">
+        <img src="assets/travel-01.png" alt="Two people" />
+      </div>
+      <!-- 산책로 (우측 하단) -->
+      <div class="zine-card zine-card--11">
+        <img src="assets/travel-02.png" alt="Walking trail" />
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== WHITE GALLERY SECTION ====== -->
+  <!-- 5열 × 3행, Row 2 중앙은 Streets 라벨 → 사진 14장 + spacer 1개 -->
+  <section class="gallery-white" id="stories">
+
+    <!-- Row 1: 5 photos -->
+    <div class="gallery-white__row">
+      <div class="polaroid" style="--rotate: -4deg">
+        <img src="assets/gallery-white-01.png" alt="Gallery photo" />
+      </div>
+      <div class="polaroid" style="--rotate: -6deg">
+        <img src="assets/gallery-white-05.png" alt="Gallery photo" />
+      </div>
+      <div class="polaroid" style="--rotate: -1deg">
+        <img src="assets/gallery-white-02.png" alt="Gallery photo" />
+      </div>
+      <div class="polaroid" style="--rotate: 0.5deg">
+        <img src="assets/gallery-white-03.png" alt="Gallery photo" />
+      </div>
+      <div class="polaroid" style="--rotate: 2deg">
+        <img src="assets/gallery-white-04.png" alt="Gallery photo" />
+      </div>
+    </div>
+
+    <!-- Row 2: 4 photos + Streets label overlay in center -->
+    <div class="gallery-white__mid">
+      <div class="gallery-white__row">
+        <div class="polaroid" style="--rotate: 0deg">
+          <img src="assets/gallery-white-08.png" alt="Gallery photo" />
+        </div>
+        <div class="polaroid" style="--rotate: -0.4deg">
+          <img src="assets/gallery-white-10.png" alt="Gallery photo" />
+        </div>
+        <div class="polaroid--spacer"></div>
+        <div class="polaroid" style="--rotate: 0deg">
+          <img src="assets/gallery-white-09.png" alt="Gallery photo" />
+        </div>
+        <div class="polaroid" style="--rotate: 1deg">
+          <img src="assets/gallery-white-12.png" alt="Gallery photo" />
+        </div>
+      </div>
+
+      <!-- "Streets" 라벨: LP 스티커 역할 (회전 없음), 클릭하면 사진 토글 -->
+      <div class="gallery-white__label">
+        <span>Streets</span>
+      </div>
+    </div>
+
+    <!-- Row 3: 5 photos -->
+    <div class="gallery-white__row">
+      <div class="polaroid" style="--rotate: 0deg">
+        <img src="assets/gallery-white-06.png" alt="Gallery photo" />
+      </div>
+      <div class="polaroid" style="--rotate: -2.8deg">
+        <img src="assets/gallery-white-07.png" alt="Gallery photo" />
+      </div>
+      <div class="polaroid" style="--rotate: 0deg">
+        <img src="assets/gallery-white-11.png" alt="Gallery photo" />
+      </div>
+      <div class="polaroid" style="--rotate: 1.2deg">
+        <img src="assets/gallery-white-14.png" alt="Gallery photo" />
+      </div>
+      <div class="polaroid" style="--rotate: 0deg">
+        <img src="assets/gallery-white-13.png" alt="Gallery photo" />
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== NATURE LANDSCAPE SECTION ====== -->
+  <section class="nature-section">
+    <div class="nature-section__images">
+      <div class="nature-section__img">
+        <img src="assets/nature-01.png" alt="Nature landscape" />
+      </div>
+      <div class="nature-section__img">
+        <img src="assets/nature-02.png" alt="Nature landscape" />
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== ABOUT / YAMBAMING SECTION ====== -->
+  <section class="about-section" id="about">
+    <div class="about-section__canvas">
+      <!-- 좌측 장식 도트 패턴 -->
+      <div class="about-section__dots">
+        <img src="assets/about-graphic.svg" alt="Decorative dots" />
+      </div>
+
+      <!-- 텍스트 라벨 -->
+      <p class="about-section__label">Yambaming</p>
+      <p class="about-section__sublabel">Drag &amp; order</p>
+
+      <!-- 드래그 가능한 포토 카드 12개 -->
+      <!-- 카드 1: 공원 장식 씬 (큰 사각형) -->
+      <div class="yamba-card yamba-card--1">
+        <img src="assets/yamba-source.png" alt="Park decorations" />
+      </div>
+      <!-- 카드 2: 니트 클로즈업 (세로형, 그림자) -->
+      <div class="yamba-card yamba-card--2">
+        <img src="assets/yamba-source.png" alt="Knitwear close-up" />
+      </div>
+      <!-- 카드 3: 회전된 카드 -->
+      <div class="yamba-card yamba-card--3">
+        <img src="assets/yamba-source.png" alt="Scene" />
+      </div>
+      <!-- 카드 4: 니트 패턴 -->
+      <div class="yamba-card yamba-card--4">
+        <img src="assets/yamba-source.png" alt="Knitwear patterns" />
+      </div>
+      <!-- 카드 5: 앉아있는 사람 -->
+      <div class="yamba-card yamba-card--5">
+        <img src="assets/yamba-source.png" alt="Person sitting" />
+      </div>
+      <!-- 카드 6: 공원/새 풍경 -->
+      <div class="yamba-card yamba-card--6">
+        <img src="assets/yamba-park.png" alt="Park scene" />
+      </div>
+      <!-- 카드 7: 작은 화분 -->
+      <div class="yamba-card yamba-card--7">
+        <img src="assets/yamba-pot.png" alt="Small pot" />
+      </div>
+      <!-- 카드 8: 놀이터 풍경 -->
+      <div class="yamba-card yamba-card--8">
+        <img src="assets/yamba-playground.png" alt="Playground" />
+      </div>
+      <!-- 카드 9: 파란 천 -->
+      <div class="yamba-card yamba-card--9">
+        <img src="assets/yamba-source.png" alt="Blue fabric" />
+      </div>
+      <!-- 카드 10: 나무 상자 -->
+      <div class="yamba-card yamba-card--10">
+        <img src="assets/yamba-source.png" alt="Wooden box" />
+      </div>
+      <!-- 카드 11: 나무 위의 책들 -->
+      <div class="yamba-card yamba-card--11">
+        <img src="assets/yamba-books.png" alt="Books" />
+      </div>
+      <!-- 카드 12: 바구니 -->
+      <div class="yamba-card yamba-card--12">
+        <img src="assets/yamba-source.png" alt="Basket" />
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== CLOSING / SCENE SECTION ====== -->
+  <section class="closing-section">
+    <div class="closing-section__canvas">
+      <!-- 좌측 배경 이미지 -->
+      <div class="closing__left">
+        <img src="assets/closing-left.png" alt="Indoor escalator scene" />
+      </div>
+      <!-- 좌측 위 작은 썸네일 오버레이 -->
+      <div class="closing__thumb">
+        <img src="assets/closing-thumb.png" alt="Scene detail" />
+      </div>
+      <!-- 우측 이미지 -->
+      <div class="closing__right">
+        <img src="assets/closing-right.png" alt="Indoor escalator scene" />
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== REFLECTION / MEAN GIRLS SECTION ====== -->
+  <section class="reflection-section">
+    <div class="reflection-section__canvas">
+      <!-- 중앙 갭 타이틀 -->
+      <p class="ref-title">Mean girls</p>
+
+      <!-- 배경: 좌측 정방향 -->
+      <div class="ref-bg ref-bg--left">
+        <img src="assets/reflection-main.png" alt="Outdoor wall garden" />
+      </div>
+      <!-- 배경: 우측 좌우반전 -->
+      <div class="ref-bg ref-bg--right">
+        <img src="assets/reflection-main.png" alt="Outdoor wall garden mirrored" />
+      </div>
+
+      <!-- 씬 크롭 패널: 좌측 3개 -->
+      <div class="ref-crop ref-crop--l1">
+        <img src="assets/reflection-main.png" alt="" />
+      </div>
+      <div class="ref-crop ref-crop--l2">
+        <img src="assets/reflection-main.png" alt="" />
+      </div>
+      <div class="ref-crop ref-crop--l3">
+        <img src="assets/reflection-main.png" alt="" />
+      </div>
+
+      <!-- 씬 크롭 패널: 우측 3개 -->
+      <div class="ref-crop ref-crop--r1">
+        <img src="assets/reflection-main.png" alt="" />
+      </div>
+      <div class="ref-crop ref-crop--r2">
+        <img src="assets/reflection-main.png" alt="" />
+      </div>
+      <div class="ref-crop ref-crop--r3">
+        <img src="assets/reflection-main.png" alt="" />
+      </div>
+
+      <!-- 책장 오버레이: 좌측 2개 -->
+      <div class="ref-book ref-book--l1">
+        <img src="assets/reflection-crop.png" alt="" />
+      </div>
+      <div class="ref-book ref-book--l2">
+        <img src="assets/reflection-crop.png" alt="" />
+      </div>
+
+      <!-- 책장 오버레이: 우측 2개 -->
+      <div class="ref-book ref-book--r1">
+        <img src="assets/reflection-crop.png" alt="" />
+      </div>
+      <div class="ref-book ref-book--r2">
+        <img src="assets/reflection-crop.png" alt="" />
+      </div>
+
+      <!-- 중앙 갭 footer 텍스트 -->
+      <div class="ref-footer">
+        <p class="footer__en">
+          Thank you for getting all the way down here,<br />
+          it means a lot to me :)<br />
+          This is my first time creating a project of<br />
+          this type and it's kind of a piece of who I am.<br />
+          So, congrats you're now officially one of<br />
+          the owners of a small part of me.
+        </p>
+        <p class="footer__kr">
+          여기까지 내려와 읽어줘서 정말 고마워요.<br />
+          이 작업은 처음으로 시도한 결과물이자,<br />
+          제 자신이 담긴 작업이에요.
+        </p>
+        <p class="footer__kr">
+          이제 당신은 제 작은 일부를<br />
+          공식적으로 소장한 사람이 되었어요.<br />
+          축하합니다!
+        </p>
+        <p class="footer__email">alsrud6339@gmail.com</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== FOOTER (빈 여백) ====== -->
+  <footer class="footer-section"></footer>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
